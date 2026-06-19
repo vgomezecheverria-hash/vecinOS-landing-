@@ -289,15 +289,20 @@ html{scroll-behavior:smooth}
 @media(max-width:768px){.shead h2{font-size:31px}.shead p{font-size:16px}}
 
 /* ── STEPS ── */
+@keyframes cardFloat{
+  0%,100%{transform:translateY(0px);box-shadow:0 4px 16px -8px rgba(64,64,64,.06)}
+  50%{transform:translateY(-8px);box-shadow:0 24px 48px -20px rgba(64,64,64,.18)}
+}
 .bg-gray{background:var(--gray-bg)}
 .steps-g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 @media(max-width:880px){.steps-g{grid-template-columns:1fr}}
 .step-c{
   position:relative;background:#fff;border:1px solid var(--line);
   border-radius:22px;padding:32px 28px;overflow:hidden;
-  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  animation:cardFloat 4s ease-in-out infinite;
+  transition:border-color .25s ease;
 }
-.step-c:hover{transform:translateY(-6px);box-shadow:0 28px 60px -28px rgba(64,64,64,.22);border-color:rgba(242,75,75,.4)}
+.step-c:hover{animation-play-state:paused;border-color:rgba(242,75,75,.4)}
 .step-c::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--navy),var(--accent));opacity:0;transition:opacity .25s}
 .step-c:hover::after{opacity:1}
 .step-n{font-size:11px;font-weight:900;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:8px}
@@ -314,9 +319,10 @@ html{scroll-behavior:smooth}
 .role-c{
   background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px 28px;
   position:relative;overflow:hidden;
-  transition:transform .25s ease,box-shadow .25s ease;
+  animation:cardFloat 4.5s ease-in-out infinite;
+  transition:box-shadow .25s ease;
 }
-.role-c:hover{transform:translateY(-6px);box-shadow:0 28px 60px -28px rgba(64,64,64,.2)}
+.role-c:hover{animation-play-state:paused;box-shadow:0 28px 60px -28px rgba(64,64,64,.22)}
 .role-bar{position:absolute;top:0;left:0;right:0;height:3px;border-radius:22px 22px 0 0}
 .rc-top{display:flex;align-items:center;gap:13px;margin-bottom:6px}
 .rc-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
@@ -413,7 +419,8 @@ html{scroll-behavior:smooth}
   .reveal{opacity:1;transform:none;transition:none}
   .ai-row{opacity:1;transform:none}
   .demo-live .blink,.thinking i{animation:none}
-  .demo-wrap,.fb-1,.fb-2{animation:none}
+  .demo-wrap{animation:none}
+  .step-c,.role-c{animation:none}
 }
 `;
 
@@ -740,7 +747,7 @@ export default function VecinosLanding() {
               { n: "Paso 03", ic: <BarChart3 size={22} />, h: "El administrador gestiona",
                 p: "Recibe la alerta al instante, ve todos los detalles en su panel web y coordina la solución con historial y seguimiento completo." },
             ].map((s, i) => (
-              <div className="step-c reveal" key={i} style={{ transitionDelay: `${i * 0.09}s` }}>
+              <div className="step-c reveal" key={i} style={{ transitionDelay: `${i * 0.09}s`, animationDelay: `${i * 0.9}s` }}>
                 <div className="step-n">{s.n}</div>
                 <div className="step-ico">{s.ic}</div>
                 <h3>{s.h}</h3>
@@ -762,7 +769,7 @@ export default function VecinosLanding() {
           </div>
           <div className="roles-g">
             {roles.map((r, i) => (
-              <div className="role-c reveal" key={i} style={{ transitionDelay: `${i * 0.09}s` }}>
+              <div className="role-c reveal" key={i} style={{ transitionDelay: `${i * 0.09}s`, animationDelay: `${i * 0.75}s` }}>
                 <div className="role-bar" style={{ background: r.bar }} />
                 <div className="rc-top" style={{ marginTop: 10 }}>
                   <div className="rc-ico" style={{ background: r.bg }}>{r.icon}</div>
