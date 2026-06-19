@@ -2,10 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import {
-  Building2, Users, ShieldCheck, Bell, Wrench, Sparkles, ArrowRight,
+  Building2, Users, ShieldCheck, Bell, Sparkles, ArrowRight,
   Check, Heart, ClipboardList, CreditCard, BarChart3, Megaphone,
   KeyRound, ScanLine, UserCheck, Vote, CalendarDays, Bot, Coins,
-  BadgeCheck, MapPin, Star, X, Zap, Shield, Lock, Download,
+  BadgeCheck, X, Zap, Shield, Lock, Download,
 } from "lucide-react";
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -822,7 +822,7 @@ export default function VecinosLanding() {
         <div className="wrap">
           <div className="shead center reveal" style={{ marginBottom: 56 }}>
             <span className="pill-label pill-label-dark"><Zap size={11} /> Comparativa</span>
-            <h2 style={{ marginTop: 14 }}>¿Por qué cambiar<br />lo que ya "funciona"?</h2>
+            <h2 style={{ marginTop: 14 }}>¿Por qué cambiar<br />lo que ya &quot;funciona&quot;?</h2>
             <p>Porque hay una diferencia enorme entre sobrevivir y gestionar con inteligencia.</p>
           </div>
           <div className="comp-g reveal">
