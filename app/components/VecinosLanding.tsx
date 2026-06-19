@@ -262,7 +262,43 @@ const css = `
   .reveal{opacity:1;transform:none;transition:none}
   .ai-row{opacity:1;transform:none}
   .demo-live .blink,.thinking i{animation:none}
+  .demo-wrap{animation:none}
 }
+
+/* float animation for hero demo */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.demo-wrap{animation:float 5.5s ease-in-out infinite}
+
+/* demo step progress dots */
+.demo-progress{display:flex;gap:5px;margin:8px 0 14px}
+.dp{width:5px;height:5px;border-radius:50%;background:var(--line);transition:all .45s ease;flex:none}
+.dp.active{background:var(--blue-400);width:18px;border-radius:3px}
+.dp.done{background:rgba(39,174,96,.65)}
+
+/* person provider */
+.prov-av.person{background:linear-gradient(135deg,#1B6B45,#27AE60);font-size:17px}
+.prov-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;
+  color:#27AE60;background:rgba(39,174,96,.12);padding:2px 8px;border-radius:999px;margin-top:3px}
+
+/* notification toast */
+.demo-toast{margin-top:10px;border-radius:12px;padding:10px 13px;
+  background:var(--navy-800);color:#fff;display:flex;align-items:center;gap:10px;
+  font-size:12.5px;font-weight:600;
+  opacity:0;transform:translateY(10px) scale(.96);
+  transition:all .5s cubic-bezier(.34,1.56,.64,1)}
+.demo-toast.show{opacity:1;transform:none}
+.demo-toast .dt-ico{width:27px;height:27px;border-radius:8px;background:rgba(255,255,255,.14);
+  display:grid;place-items:center;flex:none}
+.demo-toast small{display:block;font-size:10px;font-weight:500;color:rgba(255,255,255,.55);margin-bottom:1px}
+
+/* live pulse ring */
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(46,204,113,.55)}70%{box-shadow:0 0 0 8px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+.demo-live .blink{animation:blink 1.4s infinite,livePulse 2.2s infinite}
+
+/* hero stats */
+.hero-stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.hero-stat .sn{font-size:22px;font-weight:900;color:var(--navy-800);letter-spacing:-.02em;line-height:1}
+.hero-stat .sl{font-size:12.5px;font-weight:600;color:var(--muted);margin-top:3px}
 `;
 
 /* ----------------------------- Logo ------------------------------- */
@@ -308,9 +344,8 @@ function AIDemo() {
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   useEffect(() => {
     if (reduce) { setStep(4); return; }
-    const seq = [0, 1, 2, 3, 4];
     let i = 0;
-    const t = setInterval(() => { i = (i + 1) % (seq.length + 2); setStep(Math.min(i, 4)); }, 1500);
+    const t = setInterval(() => { i = (i + 1) % 7; setStep(Math.min(i, 4)); }, 1500);
     return () => clearInterval(t);
   }, [reduce]);
 
@@ -319,6 +354,12 @@ function AIDemo() {
       <div className="demo-head">
         <div className="demo-app"><Logo size={18} /> Incidencia · Bloque B</div>
         <div className="demo-live"><span className="blink" /> En vivo</div>
+      </div>
+
+      <div className="demo-progress">
+        {[0, 1, 2, 3].map((s) => (
+          <span key={s} className={"dp" + (step > s + 1 ? " done" : step === s + 1 ? " active" : "")} />
+        ))}
       </div>
 
       <div className="bubble">
@@ -352,18 +393,27 @@ function AIDemo() {
       <div className={"ai-row" + (step >= 3 ? " show" : "")}>
         <div className="ai-ico ok"><BadgeCheck size={16} /></div>
         <div style={{ width: "100%" }}>
-          <div className="ai-k">Proveedor asignado</div>
+          <div className="ai-k">Técnico asignado</div>
           <div className="prov">
-            <div className="prov-av">HE</div>
+            <div className="prov-av person">👷</div>
             <div>
-              <div className="prov-name">HidroExpress</div>
+              <div className="prov-name">Carlos M.</div>
+              <div className="prov-badge"><BadgeCheck size={10} /> Verificado · ★ 4.9</div>
               <div className="prov-meta">
-                <span><Star size={13} className="star" /> 4.8</span>
-                <span><MapPin size={13} /> Llega en 25 min</span>
+                <span>Plomero · 9 años exp.</span>
+                <span><MapPin size={12} /> 22 min</span>
               </div>
             </div>
-            <span className="assigned">✓ Notificado</span>
+            <span className="assigned">✓ En camino</span>
           </div>
+        </div>
+      </div>
+
+      <div className={"demo-toast" + (step >= 4 ? " show" : "")}>
+        <div className="dt-ico"><Bell size={13} /></div>
+        <div>
+          <small>Notificación · Carlos M.</small>
+          Estoy en camino, llego en 22 min 🔧
         </div>
       </div>
     </div>
@@ -480,8 +530,23 @@ export default function VecinosLanding() {
               </div>
               <span><b>5 vecinos</b> registrados activan tu edificio</span>
             </div>
+
+            <div className="hero-stats">
+              <div className="hero-stat">
+                <div className="sn">127+</div>
+                <div className="sl">edificios activos</div>
+              </div>
+              <div className="hero-stat">
+                <div className="sn">4.300+</div>
+                <div className="sl">vecinos registrados</div>
+              </div>
+              <div className="hero-stat">
+                <div className="sn">98%</div>
+                <div className="sl">incidencias resueltas</div>
+              </div>
+            </div>
           </div>
-          <div className="reveal in"><AIDemo /></div>
+          <div className="reveal in"><div className="demo-wrap"><AIDemo /></div></div>
         </div>
       </section>
 
