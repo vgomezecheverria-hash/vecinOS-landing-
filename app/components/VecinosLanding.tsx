@@ -405,6 +405,7 @@ html{scroll-behavior:smooth}
   position:relative;overflow:hidden;border-radius:32px;
   background:linear-gradient(145deg,#FFF5F5 0%,#FFEAE8 100%);
   border:1px solid rgba(242,75,75,.14);
+  box-shadow:0 24px 64px -16px rgba(242,75,75,.12),0 8px 32px -8px rgba(0,0,0,.06);
   color:#1A1A1A;padding:80px 48px;text-align:center;
 }
 @media(max-width:768px){.cta-final{padding:56px 24px}}
@@ -878,7 +879,7 @@ export default function VecinosLanding() {
       </section>
 
       {/* ── FINAL CTA ── */}
-      <section style={{ padding: "200px 0 100px" }} id="descargar">
+      <section style={{ padding: "80px 0 100px", background: "#ffffff" }} id="descargar">
         <div className="wrap">
           <div className="cta-final reveal">
             <div className="fo1" /><div className="fo2" />
