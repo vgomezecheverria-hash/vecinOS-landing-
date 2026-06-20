@@ -665,7 +665,7 @@ export default function VecinosLanding() {
       {/* ── NAV ── */}
       <header className={`nav${scrolled ? " scrolled" : ""}`}>
         <div className="wrap nav-in">
-          <Wordmark />
+          <Wordmark size={26} />
           <nav className="nav-links">
             <a href="#como">Cómo funciona</a>
             <a href="#roles">Funciones</a>
@@ -878,7 +878,7 @@ export default function VecinosLanding() {
       </section>
 
       {/* ── FINAL CTA ── */}
-      <section style={{ padding: "0 0 100px" }} id="descargar">
+      <section style={{ padding: "200px 0 100px" }} id="descargar">
         <div className="wrap">
           <div className="cta-final reveal">
             <div className="fo1" /><div className="fo2" />
